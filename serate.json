@@ -1,0 +1,98 @@
+{
+  "serate": [
+    {
+      "id": "2026-12-23-kactus",
+      "nome": "Kactus, Feel the Flow",
+      "data": "2026-12-23",
+      "inizio": "20:30",
+      "locale": "212",
+      "comune": "Modena",
+      "indirizzo": "212, Via Galileo Galilei 212, Modena",
+      "prezzo": "Gratis",
+      "dettagli": "Aperitivo e cena dalle 20:30, dopocena dalle 23:00.\nReggaeton, urban, latin club e house.\nDopocena gratuito con selezione all'ingresso. Tavoli disco su prenotazione.",
+      "link": "https://www.instagram.com/kactus_official_/"
+    },
+    {
+      "id": "2026-12-24-keepers-eve",
+      "nome": "Keeper's Eve",
+      "data": "2026-12-24",
+      "inizio": "16:00",
+      "locale": "Custode",
+      "comune": "Modena",
+      "indirizzo": "Custode, Piazza Grande 8, Modena",
+      "prezzo": "Gratis",
+      "dettagli": "Vigilia di Natale dalle 16:00 fino a tardi, con Sound's Good e poi Sound Therapy.\nHouse, afro house e brasiliana.\nUn regalo per chi prenota un tavolo e per i primi 200.",
+      "link": "https://www.instagram.com/soundtherapy_official/"
+    },
+    {
+      "id": "2026-12-24-safadinha",
+      "nome": "Safadinha Xmas Eve",
+      "data": "2026-12-24",
+      "inizio": "00:30",
+      "locale": "Frozen",
+      "comune": "Modena",
+      "indirizzo": "Frozen Club, Strada Contrada 346, Modena",
+      "prezzo": "10-15 €",
+      "dettagli": "Notte tra il 24 e il 25 dicembre, dalle 00:30.\nBrazilian funk con DJ Joel Sanchez.\nUomo 15 €, donna 10 €, drink incluso. Donna omaggio entro l'1:00.\n16+, ingresso con selezione. Tavoli in DM su Instagram.",
+      "link": "https://www.instagram.com/frozen__club/"
+    },
+    {
+      "id": "2026-12-25-787",
+      "nome": "787 Christmas Edition",
+      "data": "2026-12-25",
+      "inizio": "23:30",
+      "locale": "Frozen",
+      "comune": "Modena",
+      "indirizzo": "Frozen Club, Strada Contrada 346, Modena",
+      "prezzo": "10-15 €",
+      "dettagli": "Reggaeton con Andre El Principe e DJ Joel Sanchez.\nUomo 15 €, donna 10 €, drink incluso. Donna omaggio entro mezzanotte.\n16+, ingresso con selezione. Tavoli in DM su Instagram.",
+      "link": "https://www.instagram.com/787__club/"
+    },
+    {
+      "id": "2026-12-25-christmas-classic",
+      "nome": "Snoopy Christmas Classic",
+      "data": "2026-12-25",
+      "locale": "Snoopy Club",
+      "comune": "Modena",
+      "indirizzo": "Snoopy Club, Piazza della Cittadella 2/3, Modena",
+      "dettagli": "Guest DJ Tommiboy, con Andrea Berry Berardi e Hussein Kedier b2b Niky Setti.",
+      "link": "https://www.instagram.com/snoopyclubmodena/"
+    },
+    {
+      "id": "2026-12-25-kokochristmas",
+      "nome": "Kokochristmas x Take It Back",
+      "data": "2026-12-25",
+      "inizio": "17:00",
+      "locale": "Kokonuts",
+      "comune": "Albinea",
+      "indirizzo": "Kokonuts, Piazza Cavicchioni, Albinea (RE)",
+      "prezzo": "Gratis",
+      "dettagli": "Natale dalle 17:00 in poi.\nMusica anni 2000 con Andrea Buzzoni e Sandr-One DJ.\nIngresso gratuito.",
+      "link": "https://www.instagram.com/takeitback_re/"
+    },
+    {
+      "id": "2026-12-30-capodanno-more-party",
+      "nome": "Capodanno 2027 More Party",
+      "data": "2026-12-30",
+      "fine": "2027-01-02",
+      "locale": "Le Polle",
+      "comune": "Riolunato",
+      "indirizzo": "Hotel Cimone, Via Statale 7, Riolunato (MO)",
+      "dettagli": "Viaggio dal 30 dicembre al 2 gennaio: 3 notti in hotel con mezza pensione, piscina e spa.\nAprès-ski il 30 e festa del 31 alla Tana del Lupo.",
+      "daConfermare": true
+    },
+    {
+      "id": "2027-01-16-perreo",
+      "nome": "Perreo",
+      "data": "2027-01-16",
+      "inizio": "23:30",
+      "locale": "Vox",
+      "comune": "Nonantola",
+      "indirizzo": "Vox Club, Via Vittorio Veneto 13, Nonantola (MO)",
+      "prezzo": "16,50 €",
+      "dettagli": "Más que una fiesta, special edition al Vox.",
+      "link": "https://www.voxclub.it/",
+      "daConfermare": true
+    }
+  ]
+}
