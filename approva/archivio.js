@@ -22,6 +22,11 @@ export const segui = (fn, errore) => onValue(ref(db, 'gestione/serate'),
 
 export const collegato = fn => onValue(ref(db, '.info/connected'), s => fn(s.val() === true));
 
+/** Le feste mandate dall'attività che legge la mail, non ancora sistemate. */
+export const leggiArrivi = async () => Object.entries((await get(ref(db, 'arrivi'))).val() || {})
+  .flatMap(([chiave, l]) => Object.entries(l).map(([id, a]) => ({...a, id, chiave})));
+export const togliArrivi = (chiave, id) => update(ref(db, 'arrivi/' + chiave), {[id]: null});
+
 export const leggiLocandina = async id => (await get(ref(db, 'pubblico/copertine/' + id))).val();
 
 /** Toglie dall'app le serate finite da tempo, con la locandina; nella gestione restano. */

@@ -1,9 +1,10 @@
 import {accesso, collegato, entra, esci, pulisci, salva, segui} from './archivio.js';
+import {accogli} from './arrivi.js';
 import {aggiornaColori} from './disegno.js';
 import {avviaModulo, cambiaFoto, modifica, mostraModulo, aggiornaRiepilogo} from './modulo.js';
 import {$, btn, card, dt, el, eti, ordina, viva} from './vista.js';
 
-let feste = [], giorno = '', aperta = '', vista = 'feste', pronta = false, smetti = null, timer = 0;
+let feste = [], giorno = '', aperta = '', vista = 'feste', pronta = false, smetti = null, timer = 0, proposte = [];
 
 /* accesso */
 function porta(testo, {accedi = false, cambia = false} = {}) {
@@ -14,7 +15,7 @@ function porta(testo, {accedi = false, cambia = false} = {}) {
   $('giorni').hidden = true; $('tit').textContent = 'Stasera';
 }
 accesso(email => {
-  smetti?.(); smetti = null; pronta = false; feste = [];
+  smetti?.(); smetti = null; pronta = false; feste = []; proposte = [];
   if (!email) return porta('Da qui si approvano le serate dell\'app. Entra con l\'account Google autorizzato.', {accedi: true});
   porta('Carico le serate…');
   smetti = segui(elenco => {
@@ -23,6 +24,7 @@ accesso(email => {
       pronta = true; $('porta').hidden = true; $('tab').hidden = false; document.body.classList.add('ed');
       vai(coda().length ? 'coda' : 'feste');
       togliVecchie();
+      accogli(feste).then(p => { proposte = p; if (p.length && vista === 'feste') vai('coda'); disegna(); }).catch(() => {});
     }
     disegna();
   }, () => porta('L\'account ' + email + ' non può approvare le serate. Chiedi a Riccardo di autorizzarlo.', {cambia: true}));
@@ -74,6 +76,20 @@ function voce(f, inCoda) {
   a.append(z);
   return a;
 }
+/** Locandina arrivata per una serata che è già nell'app: Brian la accetta o no. */
+function proposta(p) {
+  const f = feste.find(x => x.id === p.festa.id), z = el('div', 'az');
+  const a = card({...f, nuova: p.immagine}, {aperta: true, tocca: () => {}});
+  const chiudi = async (s, immagine, testo) => {
+    z.querySelectorAll('button').forEach(b => b.disabled = true);
+    try { await salva(s, immagine); await p.via(); proposte = proposte.filter(x => x !== p); avviso(testo); } catch (e) { avviso('Non sono riuscito a salvare. Riprova.'); }
+    disegna();
+  };
+  z.append(btn('Usa locandina', 'si', () => chiudi({...f, locandina: Date.now()}, p.immagine, 'La nuova locandina è nell\'app.')),
+    btn('Lascia com\'è', '', () => chiudi({...f, locandinaRifiutata: true}, undefined, 'La locandina resta quella di prima.')));
+  a.prepend(el('p', 'att', 'La serata è già nell\'app: qui scegli solo la locandina.')); a.append(z);
+  return a;
+}
 const apri = f => { modifica(f); vai('nuova'); };
 
 function disegna() {
@@ -85,8 +101,10 @@ function disegna() {
   }));
   $('lista').replaceChildren(...p.filter(f => !giorno || f.data === giorno).map(f => voce(f, false)));
   $('msg').hidden = p.length > 0; $('msg').textContent = 'Nessuna festa in programma.';
-  $('coda').replaceChildren(...c.map(f => voce(f, true))); $('nocoda').hidden = c.length > 0;
-  $('n').textContent = c.length; $('n').hidden = !c.length;
+  proposte = proposte.filter(x => { const f = feste.find(y => y.id === x.festa.id); return f?.stato === 'pubblicata' && viva(f) && !f.locandina; });
+  const n = c.length + proposte.length;
+  $('coda').replaceChildren(...c.map(f => voce(f, true)), ...proposte.map(proposta)); $('nocoda').hidden = n > 0;
+  $('n').textContent = n; $('n').hidden = !n;
   $('sca').hidden = !s.length; $('scn').textContent = 'Scartate (' + s.length + ')';
   $('scl').replaceChildren(...s.map(f => {
     const r = el('div', 'sc');
