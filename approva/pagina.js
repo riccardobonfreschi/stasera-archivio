@@ -1,5 +1,6 @@
 import {accesso, collegato, entra, esci, pulisci, salva, segui} from './archivio.js';
-import {avviaModulo, modifica, mostraModulo, aggiornaRiepilogo} from './modulo.js';
+import {aggiornaColori} from './disegno.js';
+import {avviaModulo, cambiaFoto, modifica, mostraModulo, aggiornaRiepilogo} from './modulo.js';
 import {$, btn, card, dt, el, eti, ordina, viva} from './vista.js';
 
 let feste = [], giorno = '', aperta = '', vista = 'feste', pronta = false, smetti = null, timer = 0;
@@ -17,7 +18,7 @@ accesso(email => {
   if (!email) return porta('Da qui si approvano le serate dell\'app. Entra con l\'account Google autorizzato.', {accedi: true});
   porta('Carico le serate…');
   smetti = segui(elenco => {
-    feste = elenco;
+    feste = elenco; aggiornaColori(feste.filter(f => f.stato === 'pubblicata' && !scaduta(f)));
     if (!pronta) {
       pronta = true; $('porta').hidden = true; $('tab').hidden = false; document.body.classList.add('ed');
       vai(coda().length ? 'coda' : 'feste');
@@ -36,9 +37,9 @@ let attesa = 0;
 collegato(si => { clearTimeout(attesa); if (si) $('rete').hidden = true; else attesa = setTimeout(() => $('rete').hidden = !pronta, 4000); });
 
 /* L'elenco che le app scaricano resta leggero: via le serate finite da un mese. */
+const scaduta = f => { const l = new Date(); l.setDate(l.getDate() - 30); return dt(f.fine || f.data) < l; };
 function togliVecchie() {
-  const limite = new Date(); limite.setDate(limite.getDate() - 30);
-  const vecchie = feste.filter(f => f.stato === 'pubblicata' && dt(f.fine || f.data) < limite).map(f => f.id);
+  const vecchie = feste.filter(f => (f.stato === 'pubblicata' || f.locandina) && scaduta(f)).map(f => f.id);
   if (vecchie.length) pulisci(vecchie).catch(() => {});
 }
 
@@ -65,7 +66,7 @@ async function stato(f, s, bottoni) {
 
 function voce(f, inCoda) {
   const k = (inCoda ? 'c-' : '') + f.id, su = aperta === k;
-  const a = card(f, {aperta: su, tocca: () => { aperta = su ? '' : k; disegna(); }});
+  const a = card(f, {aperta: su, tocca: () => { aperta = su ? '' : k; disegna(); }, cambia: () => { cambiaFoto(f); vai('nuova'); }});
   if (!inCoda && !su) return a;
   const z = el('div', 'az');
   if (inCoda) z.append(btn('Approva', 'si', () => stato(f, 'pubblicata', z)), btn('Correggi', '', () => apri(f)), btn('Scarta', '', () => stato(f, 'scartata', z)));

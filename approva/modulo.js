@@ -1,8 +1,9 @@
 // Modulo a passi per aggiungere o correggere una serata.
+import {figura, prepara, richiesta} from './locandina.js';
 import {$, btn, card, dt, el, eti, quando} from './vista.js';
 
-const FINE = 6, CAMPI = ['nome', 'data', 'inizio', 'fine', 'locale', 'comune', 'indirizzo', 'prezzo', 'telefono', 'link', 'dettagli', 'nota'];
-const nuova = () => ({ed: '', passo: 0, visto: false, altra: false, piu: false, tp: '', daConfermare: false, ...Object.fromEntries(CAMPI.map(c => [c, ''])), comune: 'Modena'});
+const FINE = 7, FOTO = 6, CAMPI = ['nome', 'data', 'inizio', 'fine', 'locale', 'comune', 'indirizzo', 'prezzo', 'telefono', 'link', 'dettagli', 'genere', 'nota'];
+const nuova = () => ({ed: '', passo: 0, visto: false, altra: false, piu: false, tp: '', daConfermare: false, locandina: 0, nuova: '', mia: false, gemini: '', ...Object.fromEntries(CAMPI.map(c => [c, ''])), comune: 'Modena'});
 let d = nuova(), salvo = false, casa;
 
 const originale = () => casa.feste().find(f => f.id === d.ed);
@@ -13,15 +14,18 @@ const bozza = () => { try { localStorage.setItem('stasera-bozza', JSON.stringify
 
 function riempi() {
   for (const c of CAMPI) $(c).value = d[c];
-  $('piu').checked = d.piu; $('altra').checked = d.altra; $('daConfermare').checked = d.daConfermare;
+  $('piu').checked = d.piu; $('altra').checked = d.altra; $('daConfermare').checked = d.daConfermare; $('mia').checked = d.mia;
   for (const t of 'gpn') $('tp-' + t).checked = d.tp === t;
 }
 
 export function modifica(f) {
-  d = {...nuova(), ed: f.id, passo: FINE, visto: true, altra: f.stato === 'pubblicata', piu: !!f.fine, daConfermare: !!f.daConfermare, tp: f.prezzo === 'Gratis' ? 'g' : f.prezzo ? 'p' : 'n'};
+  d = {...nuova(), ed: f.id, passo: FINE, visto: true, altra: f.stato === 'pubblicata', piu: !!f.fine, daConfermare: !!f.daConfermare, locandina: f.locandina || 0, tp: f.prezzo === 'Gratis' ? 'g' : f.prezzo ? 'p' : 'n'};
   for (const c of CAMPI) d[c] = f[c] || '';
   errore(); riempi(); bozza();
 }
+
+/** Apre una serata direttamente sul passo della locandina. */
+export function cambiaFoto(f) { modifica(f); d.passo = FOTO; bozza(); }
 
 /** "@profilo" o un indirizzo diventano un link sicuro; null se non è valido. */
 function link(s) {
@@ -37,6 +41,7 @@ function festa() {
   f.fine = d.piu ? d.fine : ''; f.link = link(d.link) || '';
   f.prezzo = d.tp === 'g' ? 'Gratis' : d.tp === 'p' ? f.prezzo : '';
   f.daConfermare = d.daConfermare;
+  f.locandina = d.nuova ? Date.now() : d.locandina;
   return f;
 }
 
@@ -81,14 +86,35 @@ export function mostraModulo() {
   $('annulla').textContent = d.ed ? 'Lascia stare le modifiche' : 'Ricomincia da capo';
   $('av').disabled = false;
   $('locali').replaceChildren(...[...new Set(casa.feste().map(f => f.locale))].sort().map(x => { const o = el('option'); o.value = x; return o; }));
+  if (d.passo === FOTO) mostraFoto();
   aggiornaRiepilogo();
   return d.ed ? 'Modifica serata' : 'Nuova serata';
+}
+
+const genere = () => d.genere ? $('genere').selectedOptions[0]?.textContent : '';
+
+function mostraFoto() {
+  const c = !!(d.nuova || d.locandina);
+  figura($('foto'), {...festa(), id: d.ed, locandina: d.locandina, nuova: d.nuova}); $('foto').alt = 'Locandina attuale';
+  $('fh').textContent = 'Così si vede nell\'app. Nell\'elenco compare solo il quadrato al centro.';
+  $('dis').hidden = c;
+  $('carica').textContent = c ? 'Cambia immagine' : 'Scegli immagine';
+  $('carica').disabled = !d.mia; $('via').hidden = !c;
+  $('gemini').value = d.gemini || richiesta(d, genere());
+}
+
+async function scegli() {
+  const file = $('file').files[0], chi = d; $('file').value = '';
+  if (!file) return;
+  $('carica').disabled = true; $('carica').textContent = 'Preparo…'; errore();
+  try { const s = await prepara(file); if (chi === d) { d.nuova = s; bozza(); } } catch (e) { if (chi === d) errore('Non riesco a usare questa immagine. Prova con un file JPG o PNG.'); }
+  if (chi === d && d.passo === FOTO) mostraFoto();
 }
 
 export function aggiornaRiepilogo() {
   if (d.passo !== FINE) return;
   const f = festa(), x = doppi();
-  $('ante').replaceChildren(card({...f, daAutorizzare: originale()?.daAutorizzare}, {aperta: true}));
+  $('ante').replaceChildren(card({...f, id: d.ed, locandina: d.locandina, nuova: d.nuova, daAutorizzare: originale()?.daAutorizzare}, {aperta: true}));
   $('doppio').hidden = !x.length;
   if (x.length) {
     $('dt').textContent = 'Quel giorno in quel locale c\'è già "' + x[0].nome + '" (' + {pubblicata: 'in programma', da_approvare: 'da approvare', scartata: 'scartata'}[x[0].stato] + ').';
@@ -101,6 +127,7 @@ export function aggiornaRiepilogo() {
     ['Dove', f.locale && [f.locale, f.comune].filter(Boolean).join(', ') + '\n' + (f.indirizzo || 'Manca l\'indirizzo'), 2],
     ['Prezzo', f.prezzo, 3], ['Contatti', [f.link, f.telefono].filter(Boolean).join('\n'), 4],
     ['Dettagli', [f.dettagli, f.daConfermare && 'Da confermare'].filter(Boolean).join('\n'), 5],
+    ['Locandina', d.nuova || d.locandina ? 'Immagine caricata' : 'Disegno: ' + (genere() || 'scelto dall\'app'), FOTO],
   ];
   $('righe').replaceChildren(...righe.map(([a, b, p]) => {
     const r = btn('', '', () => { d.visto = true; d.passo = p; errore(); mostraModulo(); scrollTo(0, 0); });
@@ -110,9 +137,12 @@ export function aggiornaRiepilogo() {
 }
 
 function scrivi(e) {
-  const i = e.target.id;
+  const i = e.target.id; if (i === 'file') return;
   if (CAMPI.includes(i)) d[i] = e.target.value;
   if (i === 'data' || i === 'locale') d.altra = $('altra').checked = false;
+  if (i === 'gemini') d.gemini = e.target.value;
+  if (i === 'mia') { d.mia = e.target.checked; mostraFoto(); }
+  if (i === 'genere') mostraFoto();
   if (i === 'piu' || i === 'daConfermare' || i === 'altra') d[i] = e.target.checked;
   if (/^tp-/.test(i)) d.tp = i.slice(3);
   if (i === 'locale') {
@@ -143,7 +173,7 @@ async function invia(e) {
   try {
     const f = festa(), v = originale();
     const s = {...(v || {fonte: 'Aggiunta a mano dalla pagina'}), ...f, stato: 'pubblicata', id: d.ed || idNuovo(f)};
-    await casa.salva(s);
+    await casa.salva(s, d.nuova || (d.locandina || !v?.locandina ? undefined : null));
     d = nuova(); riempi(); bozza(); salvo = false; casa.salvata(s);
   } catch (x) { salvo = false; mostraModulo(); errore('Non sono riuscito a salvare. I dati sono ancora qui: riprova tra poco.'); }
 }
@@ -153,6 +183,12 @@ export function avviaModulo(c) {
   try { const b = JSON.parse(localStorage.getItem('stasera-bozza')); if (b && typeof b === 'object') d = {...nuova(), ...b}; } catch (e) { /* nessuna bozza */ }
   riempi();
   $('mod').addEventListener('input', scrivi); $('mod').onsubmit = invia;
+  $('carica').onclick = () => $('file').click(); $('file').onchange = scegli;
+  $('via').onclick = () => { d.nuova = ''; d.locandina = 0; bozza(); mostraFoto(); };
+  $('copia').onclick = async () => {
+    try { await navigator.clipboard.writeText($('gemini').value); casa.avviso('Richiesta copiata. Incollala in Gemini.'); }
+    catch (e) { $('gemini').select(); casa.avviso('Tieni premuto sul testo selezionato e scegli Copia.'); }
+  };
   $('ind').onclick = () => { d.passo--; errore(); bozza(); mostraModulo(); scrollTo(0, 0); };
   $('annulla').onclick = () => {
     const b = d; d = nuova(); riempi(); errore(); bozza(); casa.lascia(b.ed);

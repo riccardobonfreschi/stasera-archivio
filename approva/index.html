@@ -28,7 +28,21 @@
   <div data-p="3"><h2>Quanto costa entrare?</h2><label class="sp"><input type="radio" name="tp" id="tp-g"> È gratis</label><label class="sp"><input type="radio" name="tp" id="tp-p"> Si paga</label><label class="sp"><input type="radio" name="tp" id="tp-n"> Non lo so ancora</label><div id="pbox"><label for="prezzo">Prezzo</label><input id="prezzo" maxlength="24" placeholder="10-15 €" autocomplete="off"><p class="aiuto">Breve: drink incluso, riduzioni e liste vanno nei dettagli.</p></div></div>
   <div data-p="4"><h2>Dove si trova la notizia?</h2><label for="link">Link o profilo Instagram</label><input id="link" inputmode="url" autocapitalize="none" maxlength="380" placeholder="@locale oppure sito" autocomplete="off"><label for="telefono">Telefono per info e tavoli</label><input id="telefono" type="tel" maxlength="24" autocomplete="off"><p class="aiuto">Il telefono resta in questa pagina: nell'app non si vede.</p></div>
   <div data-p="5"><h2>Cosa deve sapere chi viene?</h2><label for="dettagli">Dettagli</label><textarea id="dettagli" maxlength="900" placeholder="Musica, DJ, drink incluso, età minima, tavoli"></textarea><label class="sp"><input id="daConfermare" type="checkbox"> Informazioni ancora da confermare</label><p class="aiuto" style="margin-top:0">L'app consiglierà di chiedere conferma prima di andare.</p><label for="nota">Nota per noi</label><textarea id="nota" maxlength="300"></textarea><p class="aiuto">La nota resta in questa pagina: nell'app non si vede.</p></div>
-  <div data-p="6"><h2 id="rt">Controlla e pubblica</h2><div id="ante"></div><div id="doppio"><p id="dt"></p><button type="button" class="b" id="dapri">Apri quella</button><label class="sp"><input type="checkbox" id="altra"> È un'altra serata, vai avanti</label></div><div id="righe"></div></div>
+  <div data-p="6"><h2>Che locandina mettiamo?</h2>
+    <img id="foto" alt="">
+    <p class="aiuto primo" id="fh"></p>
+    <div id="dis"><label for="genere">Disegno dell'app</label><select id="genere"><option value="">Scelta in automatico dal testo</option><option value="latino">Reggaeton e latino</option><option value="house">House e techno</option><option value="rap">Rap e hip hop</option><option value="live">Concerto dal vivo</option><option value="revival">Anni 80, 90 e 2000</option><option value="karaoke">Karaoke</option><option value="montagna">Montagna e après-ski</option><option value="piazza">Festa in piazza</option><option value="capodanno">Capodanno</option><option value="natale">Natale</option><option value="aperitivo">Aperitivo</option><option value="disco">Discoteca</option></select></div>
+    <h3>Metti un'immagine tua</h3>
+    <p class="aiuto primo">Al formato giusto ci pensa la pagina.</p>
+    <label class="sp"><input id="mia" type="checkbox"> L'immagine è nostra, creata da noi, o chi l'ha fatta è d'accordo</label>
+    <input id="file" type="file" accept="image/*" hidden>
+    <div class="due"><button type="button" class="b" id="carica">Scegli immagine</button><button type="button" class="b" id="via">Togli immagine</button></div>
+    <h3>Non ne hai una? Creala con Gemini</h3>
+    <p class="aiuto primo">La richiesta è già pronta per questa serata e nel formato dell'app. Puoi cambiarla.</p>
+    <label for="gemini">Richiesta per Gemini</label><textarea id="gemini"></textarea>
+    <div class="due"><button type="button" class="b" id="copia">Copia richiesta</button><a class="b" href="https://gemini.google.com/app" target="_blank" rel="noopener">Apri Gemini</a></div>
+    <p class="aiuto primo">Incolla la richiesta, scarica l'immagine e caricala qui sopra.</p></div>
+  <div data-p="7"><h2 id="rt">Controlla e pubblica</h2><div id="ante"></div><div id="doppio"><p id="dt"></p><button type="button" class="b" id="dapri">Apri quella</button><label class="sp"><input type="checkbox" id="altra"> È un'altra serata, vai avanti</label></div><div id="righe"></div></div>
   <p id="err" role="alert" hidden></p>
   <div id="piede"><button type="button" class="b" id="ind">Indietro</button><button class="b si" id="av">Avanti</button></div>
   <button type="button" class="testo" id="annulla">Ricomincia da capo</button>

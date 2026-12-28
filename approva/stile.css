@@ -2,7 +2,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0 auto;max-width:460px;background:var(--bg);color:var(--ink);font:16px/1.45 "Archivo",system-ui,sans-serif}
 body.ed{padding-bottom:76px}
-button,input,textarea{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 [hidden]{display:none!important}
@@ -15,16 +15,17 @@ h1{flex:none;margin:0;font-size:22px;font-weight:900;font-stretch:115%;line-heig
 #porta{padding:32px 16px}#porta .b{width:100%}#porta p{margin:0 0 16px}
 .vuoto{padding:32px 16px;color:var(--sub);margin:0}
 .f{border-bottom:3px solid var(--bg)}
-.f>button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
-.f .no{display:grid;place-items:center;width:100%;height:102px;background:var(--acc);color:light-dark(#fff,#111);font-size:26px;font-weight:900;padding:0 14px;text-align:center;line-height:1.05}
-.r{display:flex;gap:10px;align-items:center;height:36px;padding:0 14px;font-size:14px;white-space:nowrap}
-.r b{flex:none}.r span{flex:1;overflow:hidden;text-overflow:ellipsis;color:var(--sub)}.r em{flex:none;font-style:normal;font-weight:700;color:var(--acc)}
+.f>button{width:100%;border:0;background:none;text-align:left}
+.f>button{display:flex;align-items:center;gap:12px;padding:8px 14px}
+.f>button img{flex:none;width:92px;height:92px;object-fit:cover;background:var(--line)}
+.r{flex:1}.r b{display:block;font-size:19px;font-weight:800;line-height:1.15;margin-bottom:4px;overflow-wrap:anywhere}.r span{display:block;font-size:14px;line-height:1.35;color:var(--sub)}
 .d{padding:6px 14px 18px;overflow-wrap:anywhere}
 .d h2{margin:0 0 6px;font-size:22px;line-height:1.15}
 .d p{margin:0 0 8px;white-space:pre-line}
 .d a{color:var(--acc);font-weight:700;display:inline-block;padding:8px 0}
 .d small{display:block;font-size:14px;color:var(--sub);margin-top:4px}
 .att{margin:0;padding:8px 14px;font-weight:700;color:var(--acc)}
+.d>.b{width:100%;margin-bottom:14px}
 .az{display:flex;gap:8px;padding:4px 14px 16px}
 .az button,.b{flex:1;min-height:48px;padding:0 10px;border:2px solid var(--ink);background:none;font-weight:700;border-radius:6px}
 .az .si,.b.si{background:var(--ink);color:var(--bg)}
@@ -43,8 +44,8 @@ form h2{font-size:28px;line-height:1.1;font-weight:900;margin:6px 0 18px;text-wr
 #conta{margin:0;color:var(--sub);font-size:14px}
 #barra{height:4px;background:var(--line);margin:8px 0 18px}#barra i{display:block;height:100%;background:var(--acc)}
 label{display:block;font-weight:700;margin:0 0 6px}
-input:not([type=checkbox],[type=radio]),textarea{display:block;width:100%;min-height:50px;padding:10px 12px;font-size:17px;border:2px solid var(--line);border-radius:6px;background:var(--bg);margin-bottom:18px;-webkit-appearance:none;appearance:none}
-input:focus,textarea:focus{border-color:var(--ink);outline:0}
+input:not([type=checkbox],[type=radio]),select,textarea{display:block;width:100%;min-height:50px;padding:10px 12px;font-size:17px;border:2px solid var(--line);border-radius:6px;background:var(--bg);margin-bottom:18px;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:0}
 textarea{min-height:120px;resize:vertical}
 .sp{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:400;margin:0;font-size:17px}
 .sp input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
@@ -57,4 +58,7 @@ textarea{min-height:120px;resize:vertical}
 #righe span{white-space:pre-line;overflow-wrap:anywhere}
 #righe em{font-style:normal;font-weight:700;color:var(--acc);font-size:14px}
 #doppio{border:2px solid var(--acc);border-radius:6px;padding:12px 14px;margin:14px 0}#doppio p{margin:0 0 10px}
+.due{display:flex;gap:10px;margin-bottom:18px}label+.due,#file+.due{margin-top:10px}a.b{color:inherit;display:grid;place-items:center;text-decoration:none}
+#foto,.d>img{display:block;width:100%;aspect-ratio:1080/860;object-fit:cover;border-radius:6px;background:var(--line);margin-bottom:12px}
+form h3{font-size:20px;line-height:1.2;margin:26px 0 6px}.aiuto.primo{margin-top:0}#gemini{min-height:190px;font-size:15px}
 .testo{display:block;margin:14px auto 0;min-height:44px;border:0;background:none;color:var(--sub);text-decoration:underline}

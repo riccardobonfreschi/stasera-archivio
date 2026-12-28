@@ -1,7 +1,7 @@
 // Unico punto di contatto con Firebase: accesso, lettura e salvataggio.
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
 import {getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
-import {getDatabase, onValue, ref, update} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js';
+import {get, getDatabase, onValue, ref, update} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js';
 import {config} from './config.js';
 import {pubblica} from './serata.js';
 
@@ -22,11 +22,17 @@ export const segui = (fn, errore) => onValue(ref(db, 'gestione/serate'),
 
 export const collegato = fn => onValue(ref(db, '.info/connected'), s => fn(s.val() === true));
 
-/** Toglie dall'app le serate finite da tempo; nella gestione restano. */
-export const pulisci = id => update(ref(db, 'pubblico/serate'), Object.fromEntries(id.map(x => [x, null])));
+export const leggiLocandina = async id => (await get(ref(db, 'pubblico/copertine/' + id))).val();
 
-/** Salva la serata e, nello stesso istante, la mette o la toglie dall'app. */
-export const salva = ({id, ...f}) => update(ref(db), {
+/** Toglie dall'app le serate finite da tempo, con la locandina; nella gestione restano. */
+export const pulisci = id => update(ref(db, 'pubblico'), Object.fromEntries(id.flatMap(x => [['serate/' + x, null], ['copertine/' + x, null]])));
+
+/**
+ * Salva la serata e, nello stesso istante, la mette o la toglie dall'app.
+ * `immagine` è la nuova locandina, null per toglierla; se manca resta com'è.
+ */
+export const salva = ({id, ...f}, immagine) => update(ref(db), {
   ['gestione/serate/' + id]: f,
   ['pubblico/serate/' + id]: f.stato === 'pubblicata' ? pubblica(f) : null,
+  ...(immagine !== undefined && {['pubblico/copertine/' + id]: immagine}),
 });
