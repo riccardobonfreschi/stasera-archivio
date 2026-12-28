@@ -23,6 +23,7 @@ export function leggi(id, a) {
     const j = JSON.parse(a.festa), f = {id};
     for (const c of CAMPI) if (typeof j[c] === 'string' && j[c]) f[c] = j[c];
     if (j.daAutorizzare === true) f.daAutorizzare = true;
+    if (j.immagineOriginale === true) f.immagineOriginale = true;
     return /^[a-z0-9-]{1,80}$/.test(id) && f.nome && /^20\d\d-\d\d-\d\d$/.test(f.data) && f.locale && f.comune ? f : null;
   } catch (e) { return null; }
 }
@@ -39,10 +40,11 @@ export async function accogli(feste) {
     const via = () => togliArrivi(chiave, id), f = leggi(id, a);
     if (!f) { await via(); continue; }
     const g = gemella(f, presenti) || presenti.find(x => x.id === id);
-    const foto = !g || (!g.locandina && !g.locandinaRifiutata && g.stato !== 'scartata') ? await alFormato(a.immagine) : null;
-    if (g?.stato === 'pubblicata' && foto) { proposte.set(g.id, {festa: g, immagine: foto, via}); continue; }
+    // In coda vale sempre l'ultima immagine; nell'app solo se ne manca una.
+    const foto = !g || g.stato === 'da_approvare' || (!g.locandina && !g.locandinaRifiutata && g.stato !== 'scartata') ? await alFormato(a.immagine) : null;
+    if (g?.stato === 'pubblicata' && foto) { proposte.set(g.id, {festa: g, immagine: foto, originale: f.immagineOriginale, via}); continue; }
     if (!g || foto) {
-      const s = {...(g || {...f, stato: 'da_approvare'}), ...(foto && {locandina: Date.now()})};
+      const s = {...(g || {...f, stato: 'da_approvare'}), ...(foto && {locandina: Date.now(), immagineOriginale: f.immagineOriginale || null})};
       await salva(s, foto || undefined);
       if (g) presenti[presenti.indexOf(g)] = s; else presenti.push(s);
     }

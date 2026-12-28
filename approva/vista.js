@@ -20,6 +20,7 @@ export function card(f, {aperta, tocca, cambia}) {
   r.append(el('b', '', f.nome), el('span', '', quando(f)), el('span', '', [f.locale, f.comune, f.prezzo].filter(Boolean).join(' · ')));
   b.append(figura(el('img'), f), r); a.append(b);
   if (f.daAutorizzare) a.append(el('p', 'att', 'Presa da Modena Parvenza: approvala solo con il loro accordo o la conferma del locale.'));
+  if (f.immagineOriginale) a.append(el('p', 'att', 'Immagine presa dalla locandina originale: usala solo se chi l\'ha fatta è d\'accordo.'));
   if (!aperta) return a;
   const d = el('div', 'd');
   const i = figura(el('img'), f); i.alt = 'Locandina di ' + f.nome; d.append(i);

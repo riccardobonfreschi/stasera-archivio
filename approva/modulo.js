@@ -172,7 +172,7 @@ async function invia(e) {
   salvo = true; $('av').disabled = true; $('av').textContent = 'Salvo…'; errore();
   try {
     const f = festa(), v = originale();
-    const s = {...(v || {fonte: 'Aggiunta a mano dalla pagina'}), ...f, stato: 'pubblicata', id: d.ed || idNuovo(f)};
+    const s = {...(v || {fonte: 'Aggiunta a mano dalla pagina'}), ...f, ...(d.nuova && {immagineOriginale: null}), stato: 'pubblicata', id: d.ed || idNuovo(f)};
     await casa.salva(s, d.nuova || (d.locandina || !v?.locandina ? undefined : null));
     d = nuova(); riempi(); bozza(); salvo = false; casa.salvata(s);
   } catch (x) { salvo = false; mostraModulo(); errore('Non sono riuscito a salvare. I dati sono ancora qui: riprova tra poco.'); }

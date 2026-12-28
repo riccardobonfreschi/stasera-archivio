@@ -79,13 +79,13 @@ function voce(f, inCoda) {
 /** Locandina arrivata per una serata che è già nell'app: Brian la accetta o no. */
 function proposta(p) {
   const f = feste.find(x => x.id === p.festa.id), z = el('div', 'az');
-  const a = card({...f, nuova: p.immagine}, {aperta: true, tocca: () => {}});
+  const a = card({...f, nuova: p.immagine, immagineOriginale: p.originale}, {aperta: true, tocca: () => {}});
   const chiudi = async (s, immagine, testo) => {
     z.querySelectorAll('button').forEach(b => b.disabled = true);
     try { await salva(s, immagine); await p.via(); proposte = proposte.filter(x => x !== p); avviso(testo); } catch (e) { avviso('Non sono riuscito a salvare. Riprova.'); }
     disegna();
   };
-  z.append(btn('Usa locandina', 'si', () => chiudi({...f, locandina: Date.now()}, p.immagine, 'La nuova locandina è nell\'app.')),
+  z.append(btn('Usa locandina', 'si', () => chiudi({...f, locandina: Date.now(), immagineOriginale: p.originale || null}, p.immagine, 'La nuova locandina è nell\'app.')),
     btn('Lascia com\'è', '', () => chiudi({...f, locandinaRifiutata: true}, undefined, 'La locandina resta quella di prima.')));
   a.prepend(el('p', 'att', 'La serata è già nell\'app: qui scegli solo la locandina.')); a.append(z);
   return a;
