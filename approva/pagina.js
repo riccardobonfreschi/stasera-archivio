@@ -1,6 +1,6 @@
-import {accesso, collegato, entra, esci, salva, segui} from './archivio.js';
+import {accesso, collegato, entra, esci, pulisci, salva, segui} from './archivio.js';
 import {avviaModulo, modifica, mostraModulo, aggiornaRiepilogo} from './modulo.js';
-import {$, btn, card, el, eti, ordina, viva} from './vista.js';
+import {$, btn, card, dt, el, eti, ordina, viva} from './vista.js';
 
 let feste = [], giorno = '', aperta = '', vista = 'feste', pronta = false, smetti = null, timer = 0;
 
@@ -21,6 +21,7 @@ accesso(email => {
     if (!pronta) {
       pronta = true; $('porta').hidden = true; $('tab').hidden = false; document.body.classList.add('ed');
       vai(coda().length ? 'coda' : 'feste');
+      togliVecchie();
     }
     disegna();
   }, () => porta('L\'account ' + email + ' non può approvare le serate. Chiedi a Riccardo di autorizzarlo.', {cambia: true}));
@@ -33,6 +34,13 @@ $('entra').onclick = async () => {
 $('esci').onclick = $('fuori').onclick = () => esci();
 let attesa = 0;
 collegato(si => { clearTimeout(attesa); if (si) $('rete').hidden = true; else attesa = setTimeout(() => $('rete').hidden = !pronta, 4000); });
+
+/* L'elenco che le app scaricano resta leggero: via le serate finite da un mese. */
+function togliVecchie() {
+  const limite = new Date(); limite.setDate(limite.getDate() - 30);
+  const vecchie = feste.filter(f => f.stato === 'pubblicata' && dt(f.fine || f.data) < limite).map(f => f.id);
+  if (vecchie.length) pulisci(vecchie).catch(() => {});
+}
 
 /* elenchi */
 const conStato = s => feste.filter(f => viva(f) && f.stato === s).sort(ordina);

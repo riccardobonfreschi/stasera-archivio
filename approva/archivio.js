@@ -22,6 +22,9 @@ export const segui = (fn, errore) => onValue(ref(db, 'gestione/serate'),
 
 export const collegato = fn => onValue(ref(db, '.info/connected'), s => fn(s.val() === true));
 
+/** Toglie dall'app le serate finite da tempo; nella gestione restano. */
+export const pulisci = id => update(ref(db, 'pubblico/serate'), Object.fromEntries(id.map(x => [x, null])));
+
 /** Salva la serata e, nello stesso istante, la mette o la toglie dall'app. */
 export const salva = ({id, ...f}) => update(ref(db), {
   ['gestione/serate/' + id]: f,
