@@ -1,17 +1,6 @@
 {
   "serate": [
     {
-      "id": "2026-12-30-capodanno-more-party",
-      "nome": "Capodanno 2027 More Party",
-      "data": "2026-12-30",
-      "fine": "2027-01-02",
-      "locale": "Le Polle",
-      "comune": "Riolunato",
-      "indirizzo": "Hotel Cimone, Via Statale 7, Riolunato (MO)",
-      "dettagli": "Viaggio dal 30 dicembre al 2 gennaio: 3 notti in hotel con mezza pensione, piscina e spa.\nAprès-ski il 30 e festa del 31 alla Tana del Lupo.",
-      "daConfermare": true
-    },
-    {
       "id": "2026-12-31-capodanno-al-club-buca",
       "nome": "Capodanno al Club Buca",
       "data": "2026-12-31",
@@ -109,18 +98,6 @@
       "prezzo": "Da 41,50 €",
       "dettagli": "Capodanno con Ludwig in consolle.\nFino alle 04:00.",
       "link": "https://www.ticketsms.it/event/Cimone-Festival-Day-Three-Sestola-Palasport-Sestola-31-12-2026",
-      "locandina": 1
-    },
-    {
-      "id": "2026-12-31-galleria-55-winter-edition-capodanno",
-      "nome": "Galleria 55 – Winter Edition Capodanno",
-      "data": "2026-12-31",
-      "inizio": "22:30",
-      "locale": "Galleria 55",
-      "comune": "Carpi",
-      "indirizzo": "Corso Alberto Pio",
-      "dettagli": "DJ set con soul, funk, disco e classic house.\nFino alle 02:00.",
-      "link": "https://www.comune.carpi.mo.it/novita/notizie/invasioni-lunari-in-piazza-martiri-per-il-capodanno/",
       "locandina": 1
     },
     {
