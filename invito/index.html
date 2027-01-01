@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Mo Dove · Un amico ti ha invitato">
+  <meta property="og:description" content="Le serate di Modena e dintorni, con i tuoi amici.">
+  <title>Mo Dove · Invito</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 28px; box-sizing: border-box;
+      font: 18px/1.45 system-ui, sans-serif; color: #111; background: #fff; }
+    main { max-width: 420px; }
+    h1 { margin: 0 0 12px; font-size: 56px; line-height: 1; letter-spacing: -2px; font-weight: 900; }
+    a { display: block; margin: 28px 0; padding: 16px; border-radius: 28px; background: #c8102e; color: #fff;
+      font-weight: 700; text-align: center; text-decoration: none; }
+    small { color: #5f5f5f; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mo Dove</h1>
+    <p id="testo">Un amico ti ha invitato. Apri l'app per accettare.</p>
+    <a id="apri" hidden>Apri Mo Dove</a>
+    <small id="nota" hidden>Non hai ancora l'app? Installala, poi torna su WhatsApp e tocca di nuovo il link.</small>
+  </main>
+  <script>
+    // Il codice sta dopo "#": il browser non lo manda al sito.
+    const codice = location.hash.slice(1);
+    if (/^[a-z0-9]{20,40}$/.test(codice)) {
+      const apri = document.getElementById('apri');
+      apri.href = 'modove://invito/' + codice;
+      apri.hidden = document.getElementById('nota').hidden = false;
+      // Se il telefono lo permette si apre da sola, altrimenti c'è il pulsante.
+      location.href = apri.href;
+    } else {
+      document.getElementById('testo').textContent = 'Questo link non è completo. Chiedine uno nuovo al tuo amico.';
+    }
+  </script>
+</body>
+</html>
