@@ -12,7 +12,7 @@ function porta(testo, {accedi = false, cambia = false} = {}) {
   $('entra').hidden = !accedi; $('esci').hidden = !cambia;
   $('tab').hidden = true; document.body.classList.remove('ed');
   for (const v of ['feste', 'coda', 'nuova']) $('v-' + v).hidden = true;
-  $('giorni').hidden = true; $('tit').textContent = 'Stasera';
+  $('giorni').hidden = true; $('tit').textContent = 'mo.dove';
 }
 accesso(email => {
   smetti?.(); smetti = null; pronta = false; feste = []; proposte = [];
@@ -119,7 +119,7 @@ function vai(v) {
   for (const x of ['feste', 'coda', 'nuova']) $('v-' + x).hidden = x !== v;
   $('giorni').hidden = v !== 'feste';
   document.querySelectorAll('#tab button').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  $('tit').textContent = v === 'feste' ? 'Stasera' : v === 'coda' ? 'Da approvare' : mostraModulo();
+  $('tit').textContent = v === 'feste' ? 'mo.dove' : v === 'coda' ? 'Da approvare' : mostraModulo();
   scrollTo(0, 0);
 }
 document.querySelectorAll('#tab button').forEach(b => b.onclick = () => vai(b.dataset.v));
