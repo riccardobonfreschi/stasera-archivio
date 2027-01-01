@@ -1,5 +1,6 @@
 // Pezzi di pagina comuni a elenchi e modulo.
 import {figura} from './locandina.js';
+import {TIPI} from './serata.js';
 
 export const $ = i => document.getElementById(i);
 export const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -17,7 +18,7 @@ export const quando = f => !f.inizio ? eti(f.data) : (f.inizio < '06:00' ? 'Nott
 export function card(f, {aperta, tocca, cambia}) {
   const a = el('article', 'f'), b = btn('', '', tocca), r = el('div', 'r');
   b.setAttribute('aria-expanded', aperta);
-  r.append(el('b', '', f.nome), el('span', '', quando(f)), el('span', '', [f.locale, f.comune, f.prezzo].filter(Boolean).join(' · ')));
+  r.append(el('b', '', f.nome), el('span', '', quando(f)), el('span', '', [TIPI[f.tipo], f.locale, f.comune, f.prezzo].filter(Boolean).join(' · ')));
   b.append(figura(el('img'), f), r); a.append(b);
   if (f.daAutorizzare) a.append(el('p', 'att', 'Presa da Modena Parvenza: approvala solo con il loro accordo o la conferma del locale.'));
   if (f.immagineOriginale) a.append(el('p', 'att', 'Immagine presa dalla locandina originale: usala solo se chi l\'ha fatta è d\'accordo.'));

@@ -1,8 +1,9 @@
 // Modulo a passi per aggiungere o correggere una serata.
 import {figura, prepara, richiesta} from './locandina.js';
+import {TIPI} from './serata.js';
 import {$, btn, card, dt, el, eti, quando} from './vista.js';
 
-const FINE = 7, FOTO = 6, CAMPI = ['nome', 'data', 'inizio', 'fine', 'locale', 'comune', 'indirizzo', 'prezzo', 'telefono', 'link', 'dettagli', 'genere', 'nota'];
+const FINE = 7, FOTO = 6, CAMPI = ['nome', 'data', 'inizio', 'fine', 'locale', 'comune', 'indirizzo', 'prezzo', 'telefono', 'link', 'dettagli', 'genere', 'tipo', 'nota'];
 const nuova = () => ({ed: '', passo: 0, visto: false, altra: false, piu: false, tp: '', daConfermare: false, locandina: 0, nuova: '', mia: false, gemini: '', ...Object.fromEntries(CAMPI.map(c => [c, ''])), comune: 'Modena'});
 let d = nuova(), salvo = false, casa;
 
@@ -122,7 +123,7 @@ export function aggiornaRiepilogo() {
   }
   $('av').disabled = salvo || (x.length > 0 && !d.altra);
   const righe = [
-    ['Nome', f.nome, 0],
+    ['Nome', f.nome, 0], ['Tipo', TIPI[f.tipo] || 'Scelto dall\'app', 0],
     ['Quando', d.data && quando(f) + (f.fine ? ' fino a ' + eti(f.fine) : '') + (d.inizio ? '' : '\nManca l\'ora'), 1],
     ['Dove', f.locale && [f.locale, f.comune].filter(Boolean).join(', ') + '\n' + (f.indirizzo || 'Manca l\'indirizzo'), 2],
     ['Prezzo', f.prezzo, 3], ['Contatti', [f.link, f.telefono].filter(Boolean).join('\n'), 4],
